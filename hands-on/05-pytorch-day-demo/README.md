@@ -5,7 +5,8 @@
 - 상태: 완료 (예제 1은 재현 코드 공개, 예제 2·3은 발표 기록)
 - 실행 확인일: 2026-11-18 (예제 1), 2026-11-20 (예제 3)
 - 관련 주간 기록: 5주차 발표 (2026-11-24)
-- 재현 코드: [omg-runpod-llm `tutorials/05-pytorch-lora-pod-qwen3-busan`](https://github.com/wlsdml1114/omg-runpod-llm/tree/f126542da35797ca679ce276ca19d500c3f0461d/tutorials/05-pytorch-lora-pod-qwen3-busan) (커밋 고정)
+- 재현 코드: 이 폴더 (`train.py`, `busan_finetune.ipynb`). 같은 레시피가 [omg-runpod-llm](https://github.com/wlsdml1114/omg-runpod-llm/tree/main/tutorials/05-pytorch-lora-pod-qwen3-busan)에도 있습니다.
+- 블로그: [blog.md](blog.md)
 
 ## 확인하려는 질문
 
@@ -24,7 +25,7 @@ PyTorch Day Korea 2026 Runpod 세션에서 "Pod와 Serverless로 실제로 뭘 �
 - 컨테이너 이미지: `runpod/pytorch:2.1.0-cu1320-torch2130-ubuntu2404` (PyTorch 2.13.0 · CUDA 13.2 템플릿)
 - 주요 라이브러리: PyTorch 2.13.0+cu132, transformers 5.x, peft (실행일 최신, 버전 고정 안 함)
 - 모델: [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) (Apache 2.0)
-- 데이터: 직접 만든 부산 사투리 질문·답변 60쌍 (`busan.jsonl`)
+- 데이터: 부산 사투리 질문·답변 60쌍 (`busan.jsonl`)
 - 스토리지: Container Disk 30GB 이상, 볼륨 없이도 됨
 
 ### 예상 사용량과 비용
@@ -33,24 +34,48 @@ PyTorch Day Korea 2026 Runpod 세션에서 "Pod와 Serverless로 실제로 뭘 �
 
 ### 실행 방법
 
+| 파일 | 내용 |
+| --- | --- |
+| `busan_finetune.ipynb` | 발표에서 쓴 노트북. 학습 중 loss 그래프가 실시간으로 그려지고 마지막에 학습 전후 답변 표가 나옴 |
+| `train.py` | 노트북과 같은 학습을 터미널에서. 인자로 epoch·rank 등을 바꿀 수 있음 |
+| `ask.py` | 저장한 어댑터로 다른 질문하기 (`--base`면 원래 모델) |
+| `busan.jsonl` | 학습 데이터 60쌍 |
+| `evidence/talk-run-2026-11-18.json` | 2026-11-18 `train.py` 실행 기록 (step별 loss, 학습 전후 답변) |
+| `tests/test_recipe.py` | GPU 없이 데이터 형식, 노트북 설정 일치를 확인 |
+
 Pod를 띄운 뒤 Jupyter Terminal에서:
 
 ```bash
 cd /workspace
-git clone https://github.com/wlsdml1114/omg-runpod-llm.git
-cd omg-runpod-llm/tutorials/05-pytorch-lora-pod-qwen3-busan
+git clone https://github.com/Pseudo-Lab/runpod-playground.git
+cd runpod-playground/hands-on/05-pytorch-day-demo
 pip install -r requirements.txt
 python train.py
 python ask.py "주말에 뭐 하면 좋을까?"
 ```
 
-발표처럼 loss 그래프를 보면서 하려면 같은 폴더의 `busan_finetune.ipynb`와 `busan.jsonl`을 Jupyter에 올려 위에서부터 실행합니다. 설정, 인자, 정적 검사는 재현 코드 README에 있습니다.
+`train.py`가 끝나면 `busan-lora/`(LoRA 어댑터, 약 34MB)와 `results.json`이 생깁니다. 노트북으로 하려면 `busan_finetune.ipynb`와 `busan.jsonl`을 Jupyter에서 열어 위에서부터 실행합니다.
+
+설정을 바꿔 보려면 결과를 덮어쓰지 않게 `--out`과 `--report`도 같이 바꿉니다.
+
+```bash
+python train.py --epochs 4 --out busan-lora-e4 --report results-e4.json
+python train.py --rank 16 --alpha 32 --out busan-lora-r16 --report results-r16.json
+```
+
+GPU 없이 파일 구성만 확인하려면 `python -m unittest discover -s tests -v`.
 
 ### 결과
 
 - LoRA r=8, alpha=16, 7개 투영층 → 학습 파라미터 0.504% (870만 개)
-- batch 8 × 8 epoch = 64 step, 학습 14.7초(스크립트) / 17.0초(노트북, 그래프 갱신 포함), 각 1회
-- loss 5.48 → 1.57, GPU 메모리 최대 7.79GB, 어댑터 34MB
+- batch 8 × 8 epoch = 64 step, 어댑터 34MB
+
+| 실행 | 학습 시간 | loss (첫 step → 마지막 step) | 최대 GPU 메모리 |
+| --- | ---: | --- | ---: |
+| `train.py` ([기록](evidence/talk-run-2026-11-18.json)) | 14.7초 | 5.478 → 1.572 | 7.79GB |
+| 노트북 (발표 화면, 그래프 갱신 포함) | 17.0초 | 5.48 → 1.57 | 기록 안 함 |
+
+- 두 실행 모두 RTX 4090 × 1, 같은 설정, 1회씩입니다.
 - 측정 구간은 학습 루프만입니다. Pod 기동, 모델 다운로드·로딩은 들어가지 않습니다.
 
 | 질문 (학습 데이터에 없음) | 학습 전 | 학습 후 |

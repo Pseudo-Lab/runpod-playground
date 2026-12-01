@@ -1,0 +1,6 @@
+# PyTorch는 Runpod PyTorch 템플릿에 들어 있는 것을 그대로 쓴다 (2026-11-18 검증: 2.13.0+cu132).
+# 2026-11-18 실행 때는 버전을 고정하지 않고 설치했다. transformers 5.x에서 동작을 확인했다.
+transformers>=5.0,<6
+peft
+accelerate
+matplotlib
