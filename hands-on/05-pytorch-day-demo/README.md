@@ -6,7 +6,7 @@
 - 실행 확인일: 2026-11-18 (예제 1), 2026-11-20 (예제 3)
 - 관련 주간 기록: 5주차 발표 (2026-11-24)
 - 재현 코드: 이 폴더 (`train.py`, `busan_finetune.ipynb`). 같은 레시피가 [omg-runpod-llm](https://github.com/wlsdml1114/omg-runpod-llm/tree/main/tutorials/05-pytorch-lora-pod-qwen3-busan)에도 있습니다.
-- 블로그: [blog.md](blog.md)
+- 블로그: [RKUG 커뮤니티 글](https://runpod-korea-ug.pages.dev/articles/pytorch-day-busan-lora/) (원문 [blog.md](blog.md))
 
 ## 확인하려는 질문
 
