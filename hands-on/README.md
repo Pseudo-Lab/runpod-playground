@@ -9,6 +9,7 @@
 | [3. 8bit에서 4bit로 내리면 손해일까?](03-quantization-8bit-vs-4bit/README.md) | kimjaejeong | 완료 | [발표 PDF](03-quantization-8bit-vs-4bit/slides.pdf) · [결과 데이터](03-quantization-8bit-vs-4bit/results/) |
 | [4. GPU 한 장으로 동시 요청을 얼마나 처리할 수 있을까?](04-gpu-concurrency-limit/README.md) | ldyoung4032 | 완료 | [HTML 발표](04-gpu-concurrency-limit/slides.html) · [PDF 발표](04-gpu-concurrency-limit/slides.pdf) · [결과 요약](04-gpu-concurrency-limit/results/round1/summary.json) |
 | [5. PyTorch Day 데모 — Pod 파인튜닝 · Serverless 애니메이션 · Runpod MCP](05-pytorch-day-demo/README.md) | 김진의 | 완료 | [블로그](https://runpod-korea-ug.pages.dev/articles/pytorch-day-busan-lora/) · 재현 코드 (`train.py`, 노트북) |
+| [6. GPU 3대를 빌려 Ray로 묶으면 3배 빨리 배울까?](06-ray-multi-gpu-rl/README.md) | coolspeed | 완료 | [HTML 발표](06-ray-multi-gpu-rl/slides.html) · [PDF 발표](06-ray-multi-gpu-rl/slides.pdf) · [실험 코드](06-ray-multi-gpu-rl/ray-warp-ppo/README.md) |
 
 [핸즈온 양식](../templates/hands-on.md)을 복사해 시작하세요. 한 실험을 여러 명이 함께 진행하거나, 앞선 결과를 다른 조건으로 재현해도 좋습니다.
 

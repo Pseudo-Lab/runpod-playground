@@ -1,0 +1,8 @@
+# Local single-GPU run and the nodes of the cluster (versions of the runs)
+mujoco==3.14.0
+mujoco-warp==3.14.0
+warp-lang==1.18.0
+torch
+numpy
+# Only for the cluster
+ray[default]==2.60.0

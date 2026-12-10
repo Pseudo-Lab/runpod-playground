@@ -1,0 +1,54 @@
+{
+ "out": "/workspace/q/v/check",
+ "ray": {
+  "address": "auto",
+  "root": "/root/pkg"
+ },
+ "base": {
+  "seed": 1,
+  "nworld": 4096,
+  "env": {
+   "scan": true
+  },
+  "ppo": {},
+  "save_every": 200
+ },
+ "stages": [
+  {
+   "name": "net",
+   "kind": "net",
+   "nodes": 3
+  },
+  {
+   "name": "bench-solo",
+   "kind": "solo",
+   "seeds": [
+    901,
+    902,
+    903
+   ],
+   "updates": 30
+  },
+  {
+   "name": "bench-avg3",
+   "kind": "sync",
+   "mode": "avg",
+   "nodes": 3,
+   "updates": 20,
+   "set": {
+    "seed": 911
+   }
+  },
+  {
+   "name": "bench-avg3-every4",
+   "kind": "sync",
+   "mode": "avg",
+   "nodes": 3,
+   "updates": 20,
+   "set": {
+    "seed": 912,
+    "sync_every": 4
+   }
+  }
+ ]
+}

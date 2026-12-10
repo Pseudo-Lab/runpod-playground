@@ -1,0 +1,6 @@
+{
+ "out": "runs/one-gpu",
+ "ray": null,
+ "base": {"seed": 1, "nworld": 4096, "env": {}, "ppo": {}},
+ "stages": [{"name": "solo", "kind": "solo", "seeds": [1], "updates": 1000, "until_level": 16}]
+}
