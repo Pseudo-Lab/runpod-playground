@@ -1,0 +1,31 @@
+{
+ "out": "/workspace/q/v/join",
+ "ray": {
+  "address": "auto",
+  "root": "/root/pkg"
+ },
+ "base": {
+  "seed": 1,
+  "nworld": 4096,
+  "env": {
+   "scan": true
+  },
+  "ppo": {},
+  "save_every": 200
+ },
+ "stages": [
+  {
+   "name": "J4-r2",
+   "kind": "sync",
+   "mode": "avg",
+   "nodes": 3,
+   "updates": 1500,
+   "until_level": 20,
+   "set": {
+    "nworld": 16384,
+    "sync_every": 4,
+    "seed": 332
+   }
+  }
+ ]
+}

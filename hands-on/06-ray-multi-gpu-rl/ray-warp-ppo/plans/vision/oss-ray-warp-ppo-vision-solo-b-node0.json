@@ -1,0 +1,51 @@
+{
+ "out": "/workspace/q/v/solo-b-node0",
+ "ray": null,
+ "base": {
+  "seed": 1,
+  "nworld": 4096,
+  "env": {
+   "scan": true
+  },
+  "ppo": {},
+  "save_every": 200
+ },
+ "stages": [
+  {
+   "name": "W4096",
+   "kind": "solo",
+   "seeds": [
+    200
+   ],
+   "updates": 2000,
+   "until_level": 20,
+   "set": {
+    "nworld": 4096
+   }
+  },
+  {
+   "name": "W1024",
+   "kind": "solo",
+   "seeds": [
+    210
+   ],
+   "updates": 3000,
+   "until_level": 20,
+   "set": {
+    "nworld": 1024
+   }
+  },
+  {
+   "name": "W16384",
+   "kind": "solo",
+   "seeds": [
+    220
+   ],
+   "updates": 1500,
+   "until_level": 20,
+   "set": {
+    "nworld": 16384
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "_comment": "Copy to budget.json and fill in your own limits and the current prices. The zeros make `up` refuse to start.",
+ "machines": 3,
+ "image": "runpod/pytorch:2.1.0-cu1281-torch280-ubuntu2404",
+ "containerDiskGb": 30,
+ "networkVolumeGb": 10,
+ "dataCenter": null,
+ "stockMinutes": 5,
+ "gpuOptions": [
+  {"id": "NVIDIA GeForce RTX 3090", "usdPerHour": 0, "maxUsdPerHour": 0, "hardCapUsd": 0, "maxClusterHours": 0},
+  {"id": "NVIDIA GeForce RTX 4090", "usdPerHour": 0, "maxUsdPerHour": 0, "hardCapUsd": 0, "maxClusterHours": 0},
+  {"id": "NVIDIA GeForce RTX 5090", "usdPerHour": 0, "maxUsdPerHour": 0, "hardCapUsd": 0, "maxClusterHours": 0}
+ ],
+ "gpuOrder": [{"id": "NVIDIA GeForce RTX 3090", "usdPerHour": 0}],
+ "maxPodUsdPerHour": 0,
+ "hardCapUsd": 0,
+ "maxClusterHours": 0,
+ "selectionLog": []
+}
