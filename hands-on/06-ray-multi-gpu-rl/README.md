@@ -6,6 +6,7 @@
 - 실행 확인일: 2026-11-24 (Pod 삭제 확인 포함)
 - 관련 Issue / 주간 기록: 미등록
 - 발표 자료: [HTML 슬라이드](slides.html) · [PDF](slides.pdf) — 본편 50장 + 부록 2장
+- 블로그: [GPU 3대를 빌렸다. 3배 빨라지진 않았다.](blog.md)
 - 실험 코드: [ray-warp-ppo/](ray-warp-ppo/README.md) · RunPod 자동화: [runpod/](runpod/)
 
 ## 확인하려는 질문
