@@ -1,0 +1,9 @@
+# Timestamp: 2026-12-15T07:19:32.717554+00:00
+# Git SHA: 9356e9d3d9f4e2a4e704d24bb3c5c7962eaa566e
+# World size: 1
+# speculators: 0.10.0a133
+# vllm: not installed
+# transformers: 5.27.0
+# torch: 2.15.0
+# compressed-tensors: not installed
+/opt/spec-env/bin/speculators --verifier-name-or-path kakaocorp/kanana-1.5-8b-instruct-2505 --data-path /workspace/eagle/prep --hidden-states-path /workspace/eagle/prep/hidden_states --save-path /workspace/eagle/checkpoints --draft-vocab-size 32000 --epochs 5 --lr 1e-4 --total-seq-len 8192 --train-data-ratio 0.9524 --on-missing raise --save-best

@@ -10,6 +10,7 @@
 | [4. GPU 한 장으로 동시 요청을 얼마나 처리할 수 있을까?](04-gpu-concurrency-limit/README.md) | ldyoung4032 | 완료 | [HTML 발표](04-gpu-concurrency-limit/slides.html) · [PDF 발표](04-gpu-concurrency-limit/slides.pdf) · [결과 요약](04-gpu-concurrency-limit/results/round1/summary.json) |
 | [5. PyTorch Day 데모 — Pod 파인튜닝 · Serverless 애니메이션 · Runpod MCP](05-pytorch-day-demo/README.md) | 김진의 | 완료 | [블로그](https://runpod-korea-ug.pages.dev/articles/pytorch-day-busan-lora/) · 재현 코드 (`train.py`, 노트북) |
 | [6. GPU 3대를 빌려 Ray로 묶으면 3배 빨리 배울까?](06-ray-multi-gpu-rl/README.md) | coolspeed | 완료 | [HTML 발표](06-ray-multi-gpu-rl/slides.html) · [PDF 발표](06-ray-multi-gpu-rl/slides.pdf) · [블로그](06-ray-multi-gpu-rl/blog.md) · [실험 코드](06-ray-multi-gpu-rl/ray-warp-ppo/README.md) |
+| [7. LLM 서빙 성능을 높이는 방법들, 실제로 얼마나 빨라졌나 — FP8 · prefix caching · speculative decoding · EAGLE-3](07-kanana-serving-speedup/README.md) | ldyoung4032 | 완료 | [HTML 발표](07-kanana-serving-speedup/slides.html) · [EAGLE-3 학습 기록](07-kanana-serving-speedup/results/round6-train/) |
 
 [핸즈온 양식](../templates/hands-on.md)을 복사해 시작하세요. 한 실험을 여러 명이 함께 진행하거나, 앞선 결과를 다른 조건으로 재현해도 좋습니다.
 

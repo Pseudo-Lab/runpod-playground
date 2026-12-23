@@ -1,0 +1,92 @@
+# Conditions shared by every run. Change values here, not in code.
+
+[model]
+name = "kakaocorp/kanana-1.5-8b-instruct-2505"
+
+[dataset]
+name = "sharegpt"
+path = "dataset/sharegpt_ko.json"
+seed = 42
+
+[request]
+backend = "openai-chat"
+endpoint = "/v1/chat/completions"
+temperature = 0.0
+
+[server]
+# Arguments every condition shares, from round 3 on.
+# Prefix caching is off: rounds 1 and 2 had it on (vLLM default), and steps that resent
+# the same prompts skipped part of prefill. See the round 3 plan.
+common_args = ["--no-enable-prefix-caching"]
+
+# One entry per server condition. `args` is added after `common_args`.
+[conditions.bf16]
+args = []
+
+[conditions.fp8]
+args = ["--quantization", "fp8"]
+
+# Round 4: prefix caching on. The later flag wins over common_args.
+# `reset_prefix_cache` empties the cache before every step, so a step never reuses the
+# previous step's prompts (rounds 1 and 2 did). The reset endpoint needs `VLLM_SERVER_DEV_MODE`.
+[conditions.bf16-prefix]
+args = ["--enable-prefix-caching"]
+reset_prefix_cache = true
+env = { VLLM_SERVER_DEV_MODE = "1" }
+
+[conditions.fp8-prefix]
+args = ["--quantization", "fp8", "--enable-prefix-caching"]
+reset_prefix_cache = true
+env = { VLLM_SERVER_DEV_MODE = "1" }
+
+[quality]
+# Answers for the generation quality comparison, sent one at a time.
+questions = "dataset/quality-eval/questions.jsonl"
+system_prompt = """당신은 한국어로 답하는 친절한 AI 어시스턴트입니다.
+질문에 정확하게 답하되, 핵심 위주로 간결하게 작성하세요."""
+max_tokens = 1024
+temperature = 0.0
+
+# Round 5: speculative decoding on the FP8 target. The draft is kanana-1.5-2.1b-instruct-2505,
+# the only smaller Kakao model with the same tokenizer as the 8B target.
+# The draft does not inherit the target's quantization: without "quantization" it loads in BF16.
+# Stage 1 uses the BF16 draft; stage 2 (fp8-draft-fp8-*) adds "quantization": "fp8" for the draft.
+[conditions.fp8-draft-bf16-k1]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 1}']
+
+[conditions.fp8-draft-bf16-k2]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 2}']
+
+[conditions.fp8-draft-bf16-k3]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 3}']
+
+[conditions.fp8-draft-fp8-k1]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 1, "quantization": "fp8"}']
+
+[conditions.fp8-draft-fp8-k2]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 2, "quantization": "fp8"}']
+
+[conditions.fp8-draft-fp8-k3]
+args = ["--quantization", "fp8", "--speculative-config", '{"method": "draft_model", "model": "kakaocorp/kanana-1.5-2.1b-instruct-2505", "num_speculative_tokens": 3, "quantization": "fp8"}']
+
+# The draft model served alone, to measure how long one draft step takes (draft cost ratio c).
+[conditions.draft-bf16]
+model = "kakaocorp/kanana-1.5-2.1b-instruct-2505"
+args = []
+
+[conditions.draft-fp8]
+model = "kakaocorp/kanana-1.5-2.1b-instruct-2505"
+args = ["--quantization", "fp8"]
+
+[concurrency_test]
+levels = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+prompts_per_level_slot = 20
+min_prompts = 100
+repeats = 3
+
+[cost]
+# USD per hour, RTX 5090 Secure Cloud. Confirm in the RunPod console before the run.
+pod_hourly_usd = 1.19
+# Hourly equivalent of the published Serverless price for the same GPU.
+# Set this from the RunPod console to enable the Serverless estimate.
+# serverless_hourly_usd = 0.0
