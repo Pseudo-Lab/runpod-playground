@@ -55,7 +55,7 @@ GPU 단가는 1차 산정 때의 콘솔 표시 가격(시간당 $1.19, 2026-11-0
 
 ## 실행 방법
 
-키와 토큰은 환경변수로만 다루고 저장소에 올리지 않습니다. 프로젝트 복사, 도구 설치, 서버 시작은 [04 실험의 실행 방법](../04-gpu-concurrency-limit/README.md#실행-방법)과 같습니다. 폴더 이름만 `07-kanana-serving-speedup`으로 바꿉니다. 별도 표시가 없으면 Pod의 이 폴더에서 실행합니다.
+키와 토큰은 환경변수로만 다루고 저장소에 올리지 않습니다. 프로젝트 복사, 도구 설치, 서버 시작은 [04 실험의 실행 방법](../04-gpu-concurrency-limit/README.md#실행-방법)과 같습니다. 폴더 이름만 `07-llm-serving-optimization`으로 바꿉니다. 별도 표시가 없으면 Pod의 이 폴더에서 실행합니다.
 
 측정 조건(서버 옵션)은 모두 [`configs/experiment.toml`](configs/experiment.toml)의 `[conditions.*]`에 있습니다. `session`은 조건마다 서버를 켜고, 측정하고, 끄기를 순서를 바꿔 가며 반복합니다. 같은 명령을 다시 실행하면 끝난 측정은 건너뜁니다.
 
@@ -246,7 +246,7 @@ EAGLE-3의 c는 동시 1의 실측 TPOT에서 역산한 추정값입니다. 덜 
 Pod의 컨테이너 디스크는 Pod를 멈추면 지워지므로 결과를 먼저 로컬로 복사합니다. 로컬에서 실행합니다. 학습 Pod에서는 `/workspace/eagle/checkpoints`도 함께 복사합니다.
 
 ```bash
-ssh <pod> "tar -czf - -C /workspace/07-kanana-serving-speedup results" | tar -xzf - -C .
+ssh <pod> "tar -czf - -C /workspace/07-llm-serving-optimization results" | tar -xzf - -C .
 ```
 
 시작 로그에 API 키가 찍힐 수 있으니, 서버 로그를 보관하거나 공유하기 전에 `non-default args` 줄을 지웁니다. 복사를 확인한 뒤 RunPod 콘솔에서 Pod를 **Terminate**합니다. Network Volume은 쓰지 않았습니다.
